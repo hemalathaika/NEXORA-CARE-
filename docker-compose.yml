@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nexora-care-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup.ps1 or configure root .env}
+      POSTGRES_DB: nexora_care
+    ports:
+      - "127.0.0.1:${NEXORA_DB_PORT:-15432}:5432"
+    volumes:
+      - nexora_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexora -d nexora_care"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  nexora_postgres_data:

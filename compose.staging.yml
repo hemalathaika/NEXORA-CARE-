@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    env_file: ./backend/.env.staging
+    environment:
+      NODE_ENV: production
+      COOKIE_SECURE: "true"
+      BIND_HOST: 0.0.0.0
+      PORT: "4000"
+      UPLOAD_DIR: /srv/uploads
+      CLAMSCAN_BIN: /usr/bin/clamscan
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./private-staging/uploads:/srv/uploads
+      - ./private-staging/signatures:/var/lib/clamav:ro
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

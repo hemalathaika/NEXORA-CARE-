@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.example.*
+private-uploads/
+*.log
+.DS_Store
+Thumbs.db
+private-backups/
+private-monitor/
+*.dump
+private-staging/
+
+private-voice-review/
+meps-cache/
+
+# Distribute the compact local reader with the desktop release.
+!backend/reader/node_modules/
+!backend/reader/node_modules/**
